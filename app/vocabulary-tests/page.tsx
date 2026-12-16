@@ -1,6 +1,7 @@
 import { buildSeoMetadata } from '@/lib/seo';
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import GooglePlayPromo from '@/components/GooglePlayPromo';
 import StudyHubStructuredData from '@/components/StudyHubStructuredData';
 
 export const metadata: Metadata = buildSeoMetadata({
@@ -38,6 +39,9 @@ export default function VocabularyTestsPage() {
           <Link href="/vocab-finish" className="em-card border rounded-2xl p-5 hover:border-blue-400"><strong>EN → TR Vocabulary Test</strong><p className="text-sm mt-1">Finish-anytime vocabulary workflow.</p></Link>
           <Link href="/vocab-es" className="em-card border rounded-2xl p-5 hover:border-blue-400"><strong>EN → ES Vocabulary Test</strong><p className="text-sm mt-1">Spanish meaning practice set.</p></Link>
           <Link href="/vocab-finish-ar" className="em-card border rounded-2xl p-5 hover:border-blue-400"><strong>EN → AR Vocabulary Test</strong><p className="text-sm mt-1">Arabic meaning practice set.</p></Link>
+        </div>
+        <div className="mb-8">
+          <GooglePlayPromo variant="Vocabulary" language="en" />
         </div>
         <section aria-labelledby="vocabulary-review-heading" className="em-card mb-8 rounded-2xl border border-[rgb(var(--border))] p-5">
           <h2 id="vocabulary-review-heading" className="text-2xl font-bold">Move from recognition to use</h2>

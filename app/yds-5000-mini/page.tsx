@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { buildSeoMetadata } from '@/lib/seo';
 import Link from 'next/link';
+import GooglePlayPromo from '@/components/GooglePlayPromo';
 import ydsVocabulary from '@/data/yds_vocabulary.json';
 
 const SUPPORTED_LANGUAGES = ['tr', 'de', 'es', 'it', 'fr'] as const;
@@ -125,6 +126,9 @@ export default function Yds5000MiniPage({ searchParams }: PageProps) {
             })}
           </div>
         </section>
+        <div className="mt-8">
+          <GooglePlayPromo variant="YDS" language="en" />
+        </div>
       </section>
     </main>
   );

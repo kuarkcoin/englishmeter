@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import type { ChallengeLeaderboard, ChallengeResult, ChallengeSession } from '@/lib/challenge/types';
 import { trackTestStart, trackTestResume, trackTestComplete } from '@/lib/analytics';
 import { recordStudyResult } from '@/lib/study-progress';
+import GooglePlayPromo from '@/components/GooglePlayPromo';
 
 class ChallengeRequestError extends Error {
   constructor(message: string, readonly status: number) { super(message); }
@@ -340,6 +341,9 @@ export default function ChallengeClient() {
             {result.ranked && result.nickname && <div className="mt-5 rounded-xl bg-emerald-50 p-5 text-emerald-950 dark:bg-emerald-950 dark:text-emerald-100"><p className="font-bold">{result.nickname}</p><p className="mt-2 text-xl font-black">{result.rank !== null ? `Rank #${result.rank} of ${result.participants} participant${result.participants === 1 ? '' : 's'}` : 'Your score is on the daily leaderboard.'}</p><p className="mt-2 text-sm">For {result.day}. Your position can change as more people finish and publish their scores.</p></div>}
             {!result.ranked && <p className="mt-5 rounded-xl bg-slate-100 p-4 text-sm text-slate-700 dark:bg-slate-800 dark:text-slate-200">This was a practice attempt. Your first completed attempt for this day keeps its leaderboard eligibility.</p>}
             {(!result.ranked || result.nickname || result.day !== dayInIstanbul()) && <button type="button" className={`${secondaryButton} mt-5`} disabled={busy !== null} onClick={() => { void start(true); }}>{busy === 'start' ? 'Starting…' : result.day === dayInIstanbul() ? 'Practice today’s challenge again' : 'Start today’s challenge'}</button>}
+            <div className="mt-6">
+              <GooglePlayPromo variant="TestResult" category="general" language="en" />
+            </div>
           </div>
         )}
       </section>

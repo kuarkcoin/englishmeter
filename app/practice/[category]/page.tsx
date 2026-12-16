@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { notFound, permanentRedirect } from 'next/navigation';
+import GooglePlayPromo from '@/components/GooglePlayPromo';
 import PracticeBreadcrumbs from '@/components/PracticeBreadcrumbs';
 import { PRACTICE_CATEGORIES, getPracticeCategory } from '@/lib/practice-categories';
 import {
@@ -58,6 +59,12 @@ export default function PracticeCategoryPage({ params }: PageProps) {
             ))}
           </div>
         </section>
+
+        {category.id === 'vocabulary' && (
+          <div className="mt-10">
+            <GooglePlayPromo variant="Vocabulary" language="en" />
+          </div>
+        )}
 
         <nav aria-label="Other English practice" className="mt-10 border-t border-[rgb(var(--border))] pt-6">
           <h2 className="mb-4 text-xl font-bold text-slate-900 dark:text-slate-50">Keep practising</h2>

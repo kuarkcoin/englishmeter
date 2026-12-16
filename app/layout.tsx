@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import './globals.css';
+import GooglePlayBanner from '@/components/GooglePlayBanner';
 import Footer from '@/components/Footer';
 import Script from 'next/script';
 import { Toaster } from 'sonner';
@@ -122,6 +123,7 @@ export default function RootLayout({
         <div className="flex-1">{children}</div>
         <Toaster richColors position="top-right" />
         <Footer />
+        <GooglePlayBanner />
       </body>
     </html>
   );

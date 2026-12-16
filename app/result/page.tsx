@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import GooglePlayPromo from '@/components/GooglePlayPromo';
+import { resultPromoCategory } from '@/lib/google-play-result';
 
 type ResultQuestion = {
   id: string;
@@ -17,6 +19,7 @@ type ResultQuestion = {
 
 type ResultPayload = {
   attemptId: string;
+  testSlug?: string;
   testTitle: string;
   totalQuestions: number;
   correctCount: number;
@@ -93,6 +96,8 @@ export default function ResultPage() {
           </div>
         </div>
       </div>
+
+      <GooglePlayPromo variant="TestResult" category={resultPromoCategory(result.testSlug)} language="en" />
 
       {/* Soruların Detayı (istersen sonra sadeleştirirsin) */}
       <div className="space-y-6">

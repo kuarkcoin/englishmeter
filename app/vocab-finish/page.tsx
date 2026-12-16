@@ -2,6 +2,7 @@
 
 import React, { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
+import GooglePlayPromo from '@/components/GooglePlayPromo';
 import ydsVocabulary from '@/data/yds_vocabulary1.json';
 
 type VocabItem = {
@@ -298,6 +299,10 @@ export default function VocabFinishPage() {
               <div className="text-sm text-emerald-700 mt-1">
                 Aşağıda sadece <b>çözdüğün</b> kelimeler gösteriliyor.
               </div>
+            </div>
+
+            <div className="mt-4">
+              <GooglePlayPromo variant="TestResult" category="vocabulary" language="tr" />
             </div>
 
             {reviewList.length === 0 ? (

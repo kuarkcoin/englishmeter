@@ -38,6 +38,9 @@ export default function CookiePolicyPage() {
           <p>
             When analytics is enabled, we measure page visits, category clicks, test starts, resumed tests and completions, including aggregate scores and time used. We do not send your answers, question text, nickname or email address in these test events. Page measurements exclude URL query strings and random quiz attempt IDs.
           </p>
+          <p>
+            When analytics is on, we count app promotion views, Google Play clicks and banner dismissals. A click does not confirm installation. To avoid repeating the Android banner, this browser stores a date locally for 7 days after dismissal or 30 days after a Google Play click, independently of analytics.
+          </p>
           <h3 className="text-xl font-semibold text-gray-900 mt-6 mb-2">Test progress and advertising</h3>
           <p>
             Test progress, settings and unfinished practice attempts may be stored locally so you can continue in this browser. The daily challenge also uses a first-party cookie to recognise your attempt. These features work separately from optional usage analytics. Advertising is provided by Google AdSense; the analytics preference controls Google Analytics and does not manage advertising preferences. See our <a href="/privacy" className="text-blue-700 underline">privacy policy</a> for advertising information. You can also manage cookies using your browser controls.

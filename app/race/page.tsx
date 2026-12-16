@@ -1,6 +1,7 @@
 'use client'
 import { useState, useEffect, useRef } from 'react'
 import Link from 'next/link'
+import GooglePlayPromo from '@/components/GooglePlayPromo'
 // Geçici tek soru verisi (Eve gidince 600 soruyu buraya atınca otomatik çalışır)
 import allQuestions from '@/data/race_questions.json'
 
@@ -219,6 +220,9 @@ export default function RaceArena() {
            <button onClick={() => window.location.reload()} className="flex-1 py-4 bg-blue-600 rounded-xl text-center font-bold text-white hover:bg-blue-500 shadow-lg shadow-blue-500/30">
              RACE AGAIN ↻
            </button>
+        </div>
+        <div className="w-full max-w-md">
+          <GooglePlayPromo variant="TestResult" category="general" language="en" />
         </div>
 
       </div>

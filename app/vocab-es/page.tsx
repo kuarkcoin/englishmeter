@@ -2,6 +2,7 @@
 
 import React, { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
+import GooglePlayPromo from '@/components/GooglePlayPromo';
 import dailyEnEs from '@/data/daily_en_es.json';
 
 type VocabItem = {
@@ -401,6 +402,10 @@ export default function VocabFinishSpanishPage() {
                 Finished ✅ Score: {score} / {questions.length}
               </div>
               <div className="text-sm text-emerald-700 mt-1">Only answered words are shown below.</div>
+            </div>
+
+            <div className="mt-4">
+              <GooglePlayPromo variant="TestResult" category="vocabulary" language="en" />
             </div>
 
             {reviewList.length === 0 ? (

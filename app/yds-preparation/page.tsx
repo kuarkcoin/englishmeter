@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import GooglePlayPromo from '@/components/GooglePlayPromo';
 import PracticeBreadcrumbs from '@/components/PracticeBreadcrumbs';
 import { getQuestionsBySlug } from '@/lib/quizManager';
 import { buildSeoMetadata, serializeJsonLd, SITE_URL } from '@/lib/seo';
@@ -55,6 +56,9 @@ export default function YdsPreparationPage() {
         <p className="mt-3 leading-relaxed text-slate-600 dark:text-slate-300">Set aside enough time for a full attempt. Each link shows the question count and time limit for that set. If you have only a short study session, choose a focused skill above instead.</p>
         <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">{exams.map((exam) => <li key={exam.path}><Link href={exam.path} className="em-card block rounded-xl border border-[rgb(var(--border))] p-4 hover:border-indigo-400"><h3 className="font-bold text-indigo-800 dark:text-indigo-200">{exam.name}</h3><p className="mt-2 text-sm text-slate-600 dark:text-slate-300">{exam.count} questions · {exam.duration} minutes</p></Link></li>)}</ul>
       </section>
+      <div className="mt-10">
+        <GooglePlayPromo variant="YDS" language="en" />
+      </div>
       <section aria-labelledby="yds-study-plan" className="em-card mt-10 rounded-2xl border border-[rgb(var(--border))] p-6">
         <h2 id="yds-study-plan" className="text-2xl font-bold">Build a practical revision routine</h2>
         <ol className="mt-4 list-decimal space-y-3 pl-5 leading-relaxed text-slate-700 dark:text-slate-200">

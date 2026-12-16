@@ -1,3 +1,5 @@
+import { playEventParams, type PlayPlacement, type PlayLanguage } from './google-play';
+
 /** Usage events intentionally exclude answers, question text, nicknames and user IDs. */
 export const GA_MEASUREMENT_ID = 'G-Z4658W17W5';
 export const ANALYTICS_CONSENT_KEY = 'em_analytics_consent_v1';
@@ -203,4 +205,12 @@ export function trackPageView(path: string) {
   const sent = send('page_view', { page_location: location, page_path: pathname, page_title: document.title, page_referrer: referrer });
   if (sent) previousPageLocation = location;
   return sent;
+}
+
+export function trackGooglePlay(
+  event: 'google_play_promo_view' | 'google_play_click' | 'google_play_banner_close',
+  placement: PlayPlacement, language: PlayLanguage, path: string,
+) {
+  const params = playEventParams(placement, language, path);
+  return params ? send(event, params) : false;
 }

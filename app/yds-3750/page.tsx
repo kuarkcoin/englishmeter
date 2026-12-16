@@ -5,6 +5,7 @@ import React, { useMemo } from 'react';
 import { useRouter } from 'next/navigation';
 import { motion } from 'framer-motion';
 import type { Variants } from 'framer-motion';
+import GooglePlayPromo from '@/components/GooglePlayPromo';
 import ydsVocabulary from '@/data/yds_vocabulary.json';
 
 type VocabItem = {
@@ -291,6 +292,9 @@ export default function Yds3750Hub() {
             </button>
           )}
         </motion.div>
+        <div className="mt-8">
+          <GooglePlayPromo variant="YDS" language="tr" />
+        </div>
       </div>
     </div>
   );

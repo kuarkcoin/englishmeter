@@ -8,6 +8,8 @@ import { scorePlacement, PLACEMENT_METHOD } from '@/lib/placement';
 import { getAnalyticsCategory, trackTestStart, trackTestComplete } from '@/lib/analytics';
 import { recordStudyResult } from '@/lib/study-progress';
 import StudyRecommendations from '@/components/StudyRecommendations';
+import GooglePlayPromo from '@/components/GooglePlayPromo';
+import { resultPromoCategory } from '@/lib/google-play-result';
 
 interface RaceQuizProps {
   questions: StandardQuestion[];
@@ -119,6 +121,7 @@ function QuizAttempt({ questions, raceId, totalTime, onRetry }: RaceQuizProps & 
           <Link href="/" className="rounded-xl border border-slate-300 dark:border-slate-600 px-5 py-3 font-bold text-slate-800 dark:text-slate-100">Choose another test</Link>
         </div>
 
+        <GooglePlayPromo variant="TestResult" category={resultPromoCategory(raceId)} language="en" />
         <StudyRecommendations testSlug={raceId} levels={questions.map((question) => question.level)} percentage={result.percentage} answered={result.correct + result.incorrect} total={result.total} />
 
         <section aria-labelledby="answer-review-heading">

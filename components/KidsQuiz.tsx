@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
+import GooglePlayPromo from '@/components/GooglePlayPromo';
 import { scoreQuiz, type QuizAnswers } from '@/lib/quiz-result';
 import type { StandardQuestion } from '@/lib/quizManager';
 
@@ -45,6 +46,10 @@ export default function KidsQuiz({ questions, title }: { questions: StandardQues
             </li>
           ))}
         </ol>
+        <div className="mt-8">
+          <h3 className="mb-3 text-lg font-bold">For parents and teachers</h3>
+          <GooglePlayPromo variant="TestResult" category="vocabulary" language="en" />
+        </div>
       </section>
     );
   }

@@ -6,6 +6,7 @@ import { useSearchParams, useRouter } from 'next/navigation';
 import { Mail } from 'lucide-react';
 import { HOME_FAQ } from '@/lib/home-faq';
 import type { HomeTestSummary } from '@/lib/home-test-types';
+import GooglePlayPromo from '@/components/GooglePlayPromo';
 import TestDiscovery from '@/components/TestDiscovery';
 import { PRIMARY_TEST_CATEGORIES } from '@/lib/test-discovery';
 import StudyProgress from '@/components/StudyProgress';
@@ -104,6 +105,10 @@ function safeJsonParse<T>(raw: string | null, fallback: T): T {
   }
 }
 
+function readHomeSetting(key: string) {
+  try { return localStorage.getItem(key); } catch { return null; }
+}
+
 // --- ANA BİLEŞEN İÇERİĞİ ---
 function HomeQuerySync({ onChange }: { onChange: (query: string) => void }) {
   const query = useSearchParams().toString();
@@ -153,7 +158,7 @@ function HomeContent({ summary }: { summary: HomeTestSummary }) {
     if (!queryReady || typeof window === 'undefined') return;
 
     const urlLang = normalizeMeaningLanguage(searchParams.get('lang'));
-    const storedLang = normalizeMeaningLanguage(localStorage.getItem(LS_MEANING_LANGUAGE));
+    const storedLang = normalizeMeaningLanguage(readHomeSetting(LS_MEANING_LANGUAGE));
     const browserLang = detectBrowserMeaningLanguage();
     const nextLanguage = urlLang ?? storedLang ?? browserLang;
 
@@ -181,10 +186,10 @@ function HomeContent({ summary }: { summary: HomeTestSummary }) {
   // Load premium + last test
   useEffect(() => {
     if (typeof window === 'undefined') return;
-    const p = localStorage.getItem(LS_PREMIUM);
+    const p = readHomeSetting(LS_PREMIUM);
     setIsPremium(p === '1' || p === 'true');
 
-    const last = safeJsonParse<{ title: string; slug: string; at: string } | null>(localStorage.getItem(LS_LAST), null);
+    const last = safeJsonParse<{ title: string; slug: string; at: string } | null>(readHomeSetting(LS_LAST), null);
     if (last?.slug && last?.title) setLastTest(last);
   }, []);
 
@@ -286,6 +291,7 @@ function HomeContent({ summary }: { summary: HomeTestSummary }) {
                 <Link href="/english-tests" className="block rounded-xl px-3 py-3 text-sm font-semibold">All English tests</Link>
               </nav>
             </details>
+            <Link href="/android-app" prefetch={false} className="hidden min-h-11 items-center px-2 text-sm font-bold text-blue-700 hover:underline dark:text-blue-300 lg:inline-flex">Android App</Link>
             <a href="#level-tests" className="hidden sm:inline-flex px-2 py-2 text-sm font-bold text-blue-700 dark:text-blue-300 hover:underline">Levels</a>
             <DarkToggle />
             <button onClick={() => startTest(quickTest.slug)} className="diamond-btn">
@@ -311,7 +317,7 @@ function HomeContent({ summary }: { summary: HomeTestSummary }) {
         </div>
       )}
       {/* HERO */}
-      <section className="w-full max-w-6xl mx-auto px-4 py-16">
+      <section className="w-full max-w-6xl mx-auto px-4 py-8 sm:py-12">
         <div className="grid md:grid-cols-2 gap-8 items-center">
           <div>
             <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-100 mb-3">
@@ -360,33 +366,6 @@ function HomeContent({ summary }: { summary: HomeTestSummary }) {
                 </Link>
               </div>
             )}
-
-            {/* Premium teaser */}
-            <DiamondCard className="mt-6 p-4">
-              <div className="flex items-center justify-between gap-3">
-                <div>
-                  <div className="text-sm font-black">Premium (Coming soon)</div>
-                  <div className="text-xs text-[rgb(var(--muted))] mt-1 leading-relaxed">
-                    Unlock all YDS 3750 mini tests + extra packs + analytics.
-                  </div>
-                </div>
-                <button
-                  onClick={() => {
-                    // şimdilik demo: premium toggle
-                    const next = !isPremium;
-                    setIsPremium(next);
-                    localStorage.setItem(LS_PREMIUM, next ? '1' : '0');
-                  }}
-                  className={`diamond-card px-4 py-2 rounded-xl text-xs font-bold border transition ${
-                    isPremium
-                      ? 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100'
-                      : 'bg-slate-50 text-slate-700 border-[rgb(var(--border))] hover:bg-slate-100'
-                  }`}
-                >
-                  {isPremium ? '✅ Premium Active (demo)' : '🔒 Enable Premium (demo)'}
-                </button>
-              </div>
-            </DiamondCard>
           </div>
 
           <div className="hidden md:block">
@@ -405,6 +384,9 @@ function HomeContent({ summary }: { summary: HomeTestSummary }) {
             </div>
           </div>
         </div>
+        <div className="mt-8 sm:mt-10">
+          <GooglePlayPromo variant="Homepage" language="en" />
+        </div>
       </section>
 
       <TestDiscovery entries={summary.searchTests} />
@@ -414,6 +396,34 @@ function HomeContent({ summary }: { summary: HomeTestSummary }) {
       <IeltsGrammarNavigation />
       <ExamPracticeNavigation />
       <PracticeNavigation />
+      <div className="mx-auto w-full max-w-6xl px-4 text-left">
+        {/* Premium teaser */}
+        <DiamondCard className="mt-6 p-4">
+          <div className="flex items-center justify-between gap-3">
+            <div>
+              <div className="text-sm font-black">Premium (Coming soon)</div>
+              <div className="text-xs text-[rgb(var(--muted))] mt-1 leading-relaxed">
+                Unlock all YDS 3750 mini tests + extra packs + analytics.
+              </div>
+            </div>
+            <button
+              onClick={() => {
+                // şimdilik demo: premium toggle
+                const next = !isPremium;
+                setIsPremium(next);
+                try { localStorage.setItem(LS_PREMIUM, next ? '1' : '0'); } catch {}
+              }}
+              className={`diamond-card px-4 py-2 rounded-xl text-xs font-bold border transition ${
+                isPremium
+                  ? 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100'
+                  : 'bg-slate-50 text-slate-700 border-[rgb(var(--border))] hover:bg-slate-100'
+              }`}
+            >
+              {isPremium ? '✅ Premium Active (demo)' : '🔒 Enable Premium (demo)'}
+            </button>
+          </div>
+        </DiamondCard>
+      </div>
 
       {/* MAIN */}
       <div className="flex flex-col items-center justify-center px-4 pb-20 pt-4">

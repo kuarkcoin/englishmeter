@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import GooglePlayPromo from '@/components/GooglePlayPromo';
 import { buildSeoMetadata } from '@/lib/seo';
 import { getAllVocabulary, slugifyWord } from '@/lib/vocabulary';
 
@@ -86,6 +87,9 @@ export default function VocabularyHubPage() {
             <Link href="/vocabulary-tests" className="px-4 py-2 rounded-xl bg-blue-600 text-white font-semibold">Vocabulary Tests</Link>
           </div>
         </section>
+        <div className="mt-8">
+          <GooglePlayPromo variant="Vocabulary" language="en" />
+        </div>
       </div>
     </main>
   );

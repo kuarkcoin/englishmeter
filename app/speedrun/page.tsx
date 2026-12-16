@@ -2,6 +2,7 @@
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
+import GooglePlayPromo from '@/components/GooglePlayPromo';
 import ReactConfetti from 'react-confetti';
 
 // 3000+ kelimelik dosyan
@@ -559,6 +560,9 @@ export default function SpeedRunPage() {
             >
               Exit to Main Menu
             </Link>
+          </div>
+          <div className="mt-6 text-left">
+            <GooglePlayPromo variant="TestResult" category="vocabulary" language="en" />
           </div>
         </div>
       )}

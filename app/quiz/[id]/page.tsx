@@ -9,6 +9,8 @@ import { useRouter } from 'next/navigation';
 import { PLACEMENT_METHOD, scorePlacement } from '@/lib/placement';
 import StudyProgress from '@/components/StudyProgress';
 import StudyRecommendations from '@/components/StudyRecommendations';
+import GooglePlayPromo from '@/components/GooglePlayPromo';
+import { resultPromoCategory } from '@/lib/google-play-result';
 import { applyQuizSnapshotPatch, isQuizPayload, QUIZ_SESSIONS_KEY, quizDurationMs, readQuizSnapshots, snapshotRemainingMs, writeQuizSnapshot, type QuizSnapshot } from '@/lib/quiz-session';
 import { recordStudyResult } from '@/lib/study-progress';
 import { getAnalyticsCategory, trackTestComplete, trackTestResume, trackTestStart } from '@/lib/analytics';
@@ -900,6 +902,7 @@ export default function Quiz({ params }: { params: { id: string } }) {
           </section>
         )}
 
+        <GooglePlayPromo variant="TestResult" category={resultPromoCategory(data.testSlug)} language="en" />
         <StudyRecommendations testSlug={data.testSlug} levels={questions.map((q) => q.level)} percentage={percentage} answered={answeredCount} total={questions.length} />
         <StudyProgress expanded />
 
