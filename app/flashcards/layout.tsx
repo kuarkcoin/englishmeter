@@ -1,9 +1,15 @@
 import { buildSeoMetadata } from '@/lib/seo';
-import type { Metadata } from "next";
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { ArrowLeft, BookOpen } from 'lucide-react';
+import academic from '@/data/yds_vocabulary.json';
+import verbs from '@/data/daily_verbs.json';
+import phrasal from '@/data/daily_phrasal_verbs.json';
+import DeckNavigation from './DeckNavigation';
 
 export const metadata: Metadata = buildSeoMetadata({
   "title": "English Vocabulary Flashcards",
-  "description": "Study English vocabulary with meanings, pronunciation and example sentences. Review academic words for YDS, YÖKDİL and IELTS practice.",
+  "description": "Study academic vocabulary, everyday verbs and phrasal verbs with English examples, pronunciation and Turkish translations.",
   "path": "/flashcards",
   "image": "/flashcards/opengraph-image"
 });
@@ -13,22 +19,24 @@ export default function FlashcardsLayout({
 }: {
   children: React.ReactNode;
 }) {
-  // Göz yormayan, odaklanmayı artıran çalışma ortamı rengi (Emerald/Slate)
   return (
-    <section className="min-h-screen bg-emerald-50 text-slate-800 selection:bg-emerald-200">
-      <header className="mx-auto max-w-2xl px-4 pt-8 pb-4 text-center">
-        <h1 className="text-2xl sm:text-3xl font-bold">English Vocabulary Flashcards</h1>
-        <p className="mt-3 text-slate-600">
-          Review English words and their Turkish meanings. Tap a card to reveal its
-          meaning, listen to pronunciation and continue through your saved deck.
-        </p>
-        <a href="/vocabulary" className="mt-3 inline-block font-semibold text-emerald-700 underline">
-          Browse the vocabulary dictionary
-        </a>
+    <section className="min-h-screen bg-slate-50 text-slate-900 selection:bg-emerald-200 dark:bg-slate-950 dark:text-slate-100">
+      <header lang="tr" className="mx-auto max-w-lg px-4 pt-3 text-center sm:pt-6">
+        <div className="mb-2 flex items-center justify-between gap-2 sm:mb-4">
+          <Link href="/" aria-label="Ana sayfa" className="flex h-11 w-11 items-center justify-center rounded-full hover:bg-emerald-100 dark:hover:bg-slate-800">
+            <ArrowLeft size={20} />
+          </Link>
+          <h1 lang="en" className="text-2xl font-black tracking-tight sm:text-3xl">Flashcards</h1>
+          <Link href="/vocabulary" aria-label="Sözlük" title="Sözlük" className="flex h-11 w-11 items-center justify-center rounded-full hover:bg-emerald-100 dark:hover:bg-slate-800">
+            <BookOpen size={20} />
+          </Link>
+        </div>
+        <DeckNavigation decks={[
+          { path: '/flashcards', label: 'Akademik', count: academic.length },
+          { path: '/flashcards/verbs', label: 'Günlük fiiller', count: verbs.length },
+          { path: '/flashcards/phrasal-verbs', label: 'Phrasal verbs', count: phrasal.length },
+        ]} />
       </header>
-      {/* Buraya Header veya Navigasyon eklemek istersen ekleyebilirsin.
-         Şu an sadece içeriği render ediyor.
-      */}
       {children}
     </section>
   );

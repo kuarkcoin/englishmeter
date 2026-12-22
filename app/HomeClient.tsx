@@ -444,11 +444,10 @@ function HomeContent({ summary }: { summary: HomeTestSummary }) {
       <div className="inline-flex items-center gap-2 px-3 py-1 bg-emerald-500/20 rounded-full text-emerald-400 text-xs font-bold uppercase mb-4 border border-emerald-500/30">
         🧠 Most Popular Study Mode
       </div>
-      <h3 className="text-3xl md:text-4xl font-black text-white mb-3">Academic Flashcards</h3>
+      <h3 className="text-3xl md:text-4xl font-black text-white mb-3">English Flashcards</h3>
       <p className="text-emerald-200/80 text-sm md:text-base max-w-lg leading-relaxed">
-        Master **3,850 essential YDS, YÖKDİL & TOEFL words**. Now featuring 
-        <span className="text-emerald-400 font-bold"> AI-generated academic sentences</span>, 
-        professional pronunciations, and smart memory tracking.
+        Study academic vocabulary or try <strong className="text-emerald-300">1,000 everyday verbs and phrasal verbs</strong> with example sentences.
+        Tap a card to see the Turkish translation.
       </p>
     </div>
     
@@ -459,10 +458,9 @@ function HomeContent({ summary }: { summary: HomeTestSummary }) {
         </div>
         <div className="text-xs">
           <div className="text-emerald-400 font-black uppercase tracking-widest">Start Memorizing</div>
-          <div className="text-emerald-500/60 font-medium">5000 words archive</div>
+          <div className="text-emerald-300 font-medium">3 decks · Saved progress</div>
         </div>
       </div>
-      <div className="hidden sm:block text-emerald-500/30 text-6xl font-black select-none">5000</div>
     </div>
   </a>
  <a

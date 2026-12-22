@@ -2,8 +2,8 @@
 'use client';
 
 import React, { useEffect, useRef, useState, useCallback } from 'react';
-import Link from 'next/link';
 import fullWordList from '@/data/yds_vocabulary.json';
+import { speak } from './speech';
 
 type WordItem = { word: string; meaning: string };
 
@@ -34,18 +34,6 @@ function shuffle<T>(arr: T[]) {
     [a[i], a[j]] = [a[j], a[i]];
   }
   return a;
-}
-
-/* 🔊 Speech */
-function speak(text: string, lang: 'en-US' | 'en-GB') {
-  if (typeof window === 'undefined') return;
-  if (!('speechSynthesis' in window)) return;
-
-  window.speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text);
-  u.lang = lang;
-  u.rate = 0.9;
-  window.speechSynthesis.speak(u);
 }
 
 export default function FlashcardsPage() {
@@ -101,20 +89,15 @@ export default function FlashcardsPage() {
   const total = deck.length;
   const card = deck[index];
 
-  /* ✅ AUTO SPEAK — yalnızca yeni karta geçince */
-useEffect(() => {
-  if (!card?.word) return;
+  useEffect(() => {
+    if (!card?.word) return;
+    const timer = setTimeout(() => speak(card.word, accent), 60);
+    return () => {
+      clearTimeout(timer);
+      window.speechSynthesis?.cancel();
+    };
+  }, [accent, card?.word]);
 
-  // önce eski sesi kesin
-  window.speechSynthesis.cancel();
-
-  // index gerçekten güncellendikten sonra okut
-  const t = setTimeout(() => {
-    speak(card.word, accent);
-  }, 60); // 🔑 kritik gecikme
-
-  return () => clearTimeout(t);
-}, [index, accent, card?.word]);
   const next = useCallback(() => {
     if (!total || lock.current) return;
     lock.current = true;
@@ -209,26 +192,21 @@ useEffect(() => {
 
   if (!card) {
     return (
-      <div className="min-h-screen flex items-center justify-center text-slate-500">
+      <div className="flex h-80 items-center justify-center text-slate-500">
         Loading...
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col">
-      {/* TOP */}
-      <div className="w-full max-w-md mx-auto flex justify-between items-center px-4 pt-4">
-        <Link href="/" className="text-slate-500 font-bold">
-          ← Exit
-        </Link>
-        <div className="text-xs text-slate-400 font-semibold">
-          {index + 1} / {total}
-        </div>
+    <div className="mx-auto max-w-lg px-4 pb-10">
+      <div className="my-5 flex items-center justify-between text-sm font-semibold text-slate-600 dark:text-slate-300">
+        <span>Academic vocabulary</span>
+        <span>{index + 1} / {total}</span>
       </div>
 
       {/* CONTENT */}
-      <div className="w-full max-w-md mx-auto flex-1 flex flex-col items-center justify-center px-4 pb-28">
+      <div className="flex flex-col items-center">
         {/* CARD */}
         <div
           className="w-full h-[22rem] perspective-1000 cursor-pointer select-none"
@@ -327,21 +305,17 @@ useEffect(() => {
         </div>
 
         {/* STATS */}
-        <div className="mt-4 text-xs text-slate-500">Seen: {stats.seenTotal}</div>
+        <div className="mt-4 text-xs text-slate-500 dark:text-slate-300">Seen: {stats.seenTotal}</div>
       </div>
 
       {/* STICKY CONTROLS */}
-      <div className="sticky bottom-0 w-full bg-slate-50/95 backdrop-blur border-t border-slate-200">
-        <div className="w-full max-w-md mx-auto px-4 py-3">
-          <div className="flex gap-3">
-            <button onClick={prev} className="flex-1 btn">
-              ← Prev
-            </button>
-            <button onClick={next} className="flex-1 btn btn-dark">
-              Next →
-            </button>
-          </div>
-        </div>
+      <div className="sticky bottom-0 flex gap-3 bg-slate-50/95 py-3 text-slate-900 backdrop-blur dark:bg-slate-950/95">
+        <button onClick={prev} className="flex-1 btn">
+          ← Prev
+        </button>
+        <button onClick={next} className="flex-1 btn btn-dark">
+          Next →
+        </button>
       </div>
 
       <style jsx>{`

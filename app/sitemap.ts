@@ -17,7 +17,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticPaths = [
     '/', '/about', '/android-app', '/blog', '/contact', '/privacy', '/terms', '/cookie', '/challenge',
     '/english-tests', '/english-level-test', '/yds-preparation',
-    '/flashcards', '/race', '/speedrun', '/speaking', '/matching', '/verbsense',
+    '/flashcards', '/flashcards/verbs', '/flashcards/phrasal-verbs',
+    '/race', '/speedrun', '/speaking', '/matching', '/verbsense',
     '/advanced-tests', '/phrasal-puzzle', '/vocabulary', '/vocabulary-tests',
     '/grammar', '/test-conditionals', '/test-perfect-tenses', '/test-relatives',
     '/yds-3750', '/yds-5000-mini', '/daily-english',
