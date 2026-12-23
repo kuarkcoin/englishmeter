@@ -6,8 +6,8 @@ import phrasalVerbs from '../data/daily_phrasal_verbs.json';
 const cards = [...verbs, ...phrasalVerbs];
 
 test('each daily flashcard has a unique headword for restoring progress in its deck', () => {
-  assert.equal(verbs.length, 600);
-  assert.equal(phrasalVerbs.length, 400);
+  assert.equal(verbs.length, 1000);
+  assert.equal(phrasalVerbs.length, 600);
   assert.equal(new Set(cards.map(card => card.word.toLowerCase().trim())).size, cards.length);
   for (const { word } of verbs) assert.match(word, /^[a-z]+$/);
   for (const { word } of phrasalVerbs) assert.match(word, /^[a-z]+( [a-z]+){1,2}$/);

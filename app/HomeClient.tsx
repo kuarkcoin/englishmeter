@@ -446,7 +446,7 @@ function HomeContent({ summary }: { summary: HomeTestSummary }) {
       </div>
       <h3 className="text-3xl md:text-4xl font-black text-white mb-3">English Flashcards</h3>
       <p className="text-emerald-200/80 text-sm md:text-base max-w-lg leading-relaxed">
-        Study academic vocabulary or try <strong className="text-emerald-300">1,000 everyday verbs and phrasal verbs</strong> with example sentences.
+        Study academic vocabulary or try <strong className="text-emerald-300">1,600 everyday verbs and phrasal verbs</strong> with example sentences.
         Tap a card to see the Turkish translation.
       </p>
     </div>
