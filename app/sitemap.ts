@@ -10,13 +10,17 @@ import { LEVEL_CATALOG, LEVEL_CONTENT_UPDATED_AT } from '@/lib/level-catalog';
 import { PRACTICE_CATEGORIES } from '@/lib/practice-categories';
 import { PRACTICE_TESTS, getPracticeTestPath } from '@/lib/practice-catalog';
 import { getVocabularyLanguageAlternates } from '@/lib/vocabulary-locales';
+import { ASSESSMENT_SEO_SLUGS } from '@/lib/assessment/seo-pages';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   // Only canonical, public learning pages belong here. Session results, account
   // pages, query-string filters and alternate URLs for the same test are omitted.
   const staticPaths = [
     '/', '/about', '/android-app', '/blog', '/contact', '/privacy', '/terms', '/cookie', '/challenge',
-    '/english-tests', '/english-level-test', '/yds-preparation',
+    '/english-tests', '/english-level-test', '/tr/ingilizce-seviye-tespit-sinavi',
+    ...ASSESSMENT_SEO_SLUGS.map((slug) => `/english-level-test/${slug}`),
+    '/english-level-test/speaking-writing',
+    '/yds-preparation',
     '/flashcards', '/flashcards/verbs', '/flashcards/phrasal-verbs',
     '/race', '/speedrun', '/speaking', '/matching', '/verbsense',
     '/advanced-tests', '/phrasal-puzzle', '/vocabulary', '/vocabulary-tests',

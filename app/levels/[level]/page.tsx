@@ -36,10 +36,27 @@ export default function LevelPage({ params }: PageProps) {
           <p className="mt-4 max-w-3xl text-slate-600 dark:text-slate-300 leading-relaxed">{level.description}</p>
           <p className="mt-3 max-w-3xl text-slate-600 dark:text-slate-300 leading-relaxed">Choose a topic to read a short study guide and worked examples, then check your understanding with a free test. Review your answers and explanations after finishing, or use Practice mode for feedback as you go.</p>
           <p className="mt-3 text-sm font-semibold text-slate-700 dark:text-slate-200">{level.topics.length} topic tests · {level.duration} minutes per test · Answer explanations</p>
-          <Link href={`/start?testSlug=level-${level.key}`} className="mt-5 inline-flex min-h-12 items-center justify-center rounded-xl border border-blue-200 dark:border-blue-800 bg-blue-50 dark:bg-blue-950 px-5 py-3 font-bold text-blue-800 dark:text-blue-200 hover:border-blue-400">
-            Take a mixed {level.label} test
-          </Link>
+          <div className="mt-5 flex flex-wrap gap-3">
+            <Link href={`/start?testSlug=level-${level.key}`} className="inline-flex min-h-12 items-center justify-center rounded-xl border border-blue-200 dark:border-blue-800 bg-blue-50 dark:bg-blue-950 px-5 py-3 font-bold text-blue-800 dark:text-blue-200 hover:border-blue-400">
+              Take a mixed {level.label} test
+            </Link>
+            <Link href="/english-level-test/adaptive" className="inline-flex min-h-12 items-center justify-center rounded-xl bg-blue-600 px-5 py-3 font-bold text-white hover:bg-blue-700">
+              Check if {level.label} is your real CEFR level →
+            </Link>
+          </div>
         </header>
+
+        <section aria-labelledby="level-cando-heading" className="em-card mb-8 rounded-2xl p-6">
+          <h2 id="level-cando-heading" className="text-lg font-black text-slate-900 dark:text-slate-50">
+            What defines {level.label} ({level.name}) on the CEFR scale?
+          </h2>
+          <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+            Learners at <strong>{level.label} {level.name}</strong> build reliable accuracy across {level.topics.length} core grammatical and usage areas below. To benchmark your full profile across Grammar, Vocabulary, Reading, and Listening with a free PDF report, visit the{' '}
+            <Link href="/english-level-test" className="font-bold text-blue-700 underline dark:text-blue-300">
+              EnglishMeter Global Level Assessment Center
+            </Link>.
+          </p>
+        </section>
 
         {level.key !== 'c2' && (
           <nav aria-label="More practice at this level" className="mb-8 flex flex-wrap gap-3">
@@ -49,6 +66,7 @@ export default function LevelPage({ params }: PageProps) {
             ) : (
               <Link href="/practice/vocabulary" className="em-card rounded-xl border border-[rgb(var(--border))] px-4 py-3 font-bold text-blue-700 dark:text-blue-300">Everyday vocabulary →</Link>
             )}
+            <Link href="/english-level-test/listening" className="em-card rounded-xl border border-[rgb(var(--border))] px-4 py-3 font-bold text-blue-700 dark:text-blue-300">Listening Level Test →</Link>
           </nav>
         )}
 

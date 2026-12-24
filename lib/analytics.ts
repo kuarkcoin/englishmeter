@@ -40,7 +40,7 @@ function slug(value: string) {
 }
 
 export function getAnalyticsCategory(testId: string): string {
-  if (testId === 'quick-placement') return 'placement';
+  if (testId === 'quick-placement' || /^level-test-/.test(testId)) return 'placement';
   if (/^yds[-_]/.test(testId)) return 'yds';
   if (/^level[-_]/.test(testId)) return 'level';
   for (const category of ['cambridge-use-of-english', 'business-english', 'word-formation', 'ielts-grammar', 'toeic-reading', 'vocabulary', 'reading', 'kids']) {
@@ -62,7 +62,9 @@ const categoryPaths: Record<string, string> = {
 };
 export function categoryForAnalyticsPath(path: string): string | null {
   const pathname = analyticsPath(path).replace(/\/$/, '') || '/';
-  return categoryPaths[pathname] ?? (/^\/levels\/[abc][12]$/.test(pathname) ? 'level' : null);
+  return categoryPaths[pathname]
+    ?? (/^\/english-level-test\/[a-z0-9-]+$/.test(pathname) ? 'placement' : null)
+    ?? (/^\/levels\/[abc][12]$/.test(pathname) ? 'level' : null);
 }
 
 export function buildTestEventParameters(input: TestAnalyticsInput): EventParameters | null {
@@ -84,6 +86,7 @@ export function analyticsPath(path: string): string {
   const pathname = path.split(/[?#]/, 1)[0];
   if (!pathname.startsWith('/') || pathname.startsWith('//')) return '/';
   if (/^\/quiz(?:\/|$)/.test(pathname)) return '/quiz/attempt';
+  if (/^\/assessment(?:\/|$)/.test(pathname)) return '/assessment/attempt';
   if (/^\/result(?:\/|$)/.test(pathname)) return '/result';
   return pathname;
 }
@@ -214,3 +217,174 @@ export function trackGooglePlay(
   const params = playEventParams(placement, language, path);
   return params ? send(event, params) : false;
 }
+
+const VALID_CEFR = new Set(['A1', 'A2', 'B1', 'B2', 'C1', 'C2']);
+
+function cefrCode(level: string): string | null {
+  const upper = String(level || '').trim().toUpperCase();
+  return VALID_CEFR.has(upper) ? upper : null;
+}
+
+export function trackLevelTestStarted(input: {
+  testType: string;
+  questionCount: number;
+  isAdaptive: boolean;
+  attemptId: string;
+}): boolean {
+  const testType = slug(input.testType);
+  if (!testType || !Number.isSafeInteger(input.questionCount) || input.questionCount < 1) return false;
+  return send(
+    'level_test_started',
+    {
+      test_type: testType,
+      question_count: input.questionCount,
+      is_adaptive: Boolean(input.isAdaptive),
+    },
+    `level_start:${input.attemptId}`,
+  );
+}
+
+export function trackLevelTestCompleted(input: {
+  testType: string;
+  questionCount: number;
+  answeredCount: number;
+  performanceScore: number;
+  cefrLevel: string;
+  durationSeconds: number;
+  isAdaptive: boolean;
+  attemptId: string;
+}): boolean {
+  const testType = slug(input.testType);
+  const level = cefrCode(input.cefrLevel);
+  if (!testType || !level || !Number.isFinite(input.durationSeconds) || input.durationSeconds < 0) return false;
+  return send(
+    'level_test_completed',
+    {
+      test_type: testType,
+      question_count: Math.max(1, Math.round(input.questionCount)),
+      answered_count: Math.max(0, Math.round(input.answeredCount)),
+      performance_score: Math.max(0, Math.min(100, Math.round(input.performanceScore))),
+      cefr_level: level,
+      duration_seconds: Math.min(86400, Math.round(input.durationSeconds)),
+      is_adaptive: Boolean(input.isAdaptive),
+    },
+    `level_complete:${input.attemptId}`,
+  );
+}
+
+export function trackLevelTestAbandoned(input: {
+  testType: string;
+  answeredCount: number;
+  totalQuestions: number;
+  durationSeconds: number;
+  attemptId: string;
+}): boolean {
+  const testType = slug(input.testType);
+  if (!testType || !Number.isFinite(input.durationSeconds) || input.durationSeconds < 0) return false;
+  return send(
+    'level_test_abandoned',
+    {
+      test_type: testType,
+      answered_count: Math.max(0, Math.round(input.answeredCount)),
+      total_questions: Math.max(1, Math.round(input.totalQuestions)),
+      duration_seconds: Math.min(86400, Math.round(input.durationSeconds)),
+    },
+    `level_abandon:${input.attemptId}`,
+  );
+}
+
+export function trackAdaptiveTestCompleted(input: {
+  questionsAnswered: number;
+  cefrLevel: string;
+  performanceScore: number;
+  standardError: number;
+  durationSeconds: number;
+  attemptId: string;
+}): boolean {
+  const level = cefrCode(input.cefrLevel);
+  if (!level || !Number.isFinite(input.standardError) || !Number.isFinite(input.durationSeconds)) return false;
+  return send(
+    'adaptive_test_completed',
+    {
+      questions_answered: Math.max(1, Math.round(input.questionsAnswered)),
+      cefr_level: level,
+      performance_score: Math.max(0, Math.min(100, Math.round(input.performanceScore))),
+      standard_error: Math.round(input.standardError * 1000) / 1000,
+      duration_seconds: Math.min(86400, Math.round(input.durationSeconds)),
+    },
+    `adaptive_complete:${input.attemptId}`,
+  );
+}
+
+export function trackCefrLevelResult(input: {
+  testType: string;
+  cefrLevel: string;
+  performanceScore: number;
+  measuredSkills: readonly string[];
+  attemptId: string;
+}): boolean {
+  const testType = slug(input.testType);
+  const level = cefrCode(input.cefrLevel);
+  if (!testType || !level) return false;
+  const skills = input.measuredSkills
+    .map((s) => slug(s))
+    .filter((s): s is string => Boolean(s))
+    .join(',');
+  return send(
+    'cefr_level_result',
+    {
+      test_type: testType,
+      cefr_level: level,
+      performance_score: Math.max(0, Math.min(100, Math.round(input.performanceScore))),
+      measured_skills: skills || 'grammar',
+    },
+    `cefr_result:${input.attemptId}`,
+  );
+}
+
+export function trackLevelReportDownloaded(input: {
+  testType: string;
+  cefrLevel: string;
+  performanceScore: number;
+}): boolean {
+  const testType = slug(input.testType);
+  const level = cefrCode(input.cefrLevel);
+  if (!testType || !level) return false;
+  return send('level_report_downloaded', {
+    test_type: testType,
+    cefr_level: level,
+    performance_score: Math.max(0, Math.min(100, Math.round(input.performanceScore))),
+  });
+}
+
+export function trackStudyPlanStarted(input: {
+  cefrLevel: string;
+  planHorizon: '7d' | '30d' | '90d';
+  testType?: string;
+}): boolean {
+  const level = cefrCode(input.cefrLevel);
+  const horizon = slug(input.planHorizon);
+  if (!level || !horizon) return false;
+  return send('study_plan_started', {
+    cefr_level: level,
+    plan_horizon: horizon,
+    test_type: slug(input.testType || 'assessment') || 'assessment',
+  });
+}
+
+export function trackRecommendedTestStarted(input: {
+  targetPath: string;
+  cefrLevel: string;
+  skill: string;
+}): boolean {
+  const level = cefrCode(input.cefrLevel);
+  const skill = slug(input.skill);
+  const cleanPath = analyticsPath(input.targetPath);
+  if (!level || !skill) return false;
+  return send('recommended_test_started', {
+    cefr_level: level,
+    skill,
+    target_path: cleanPath,
+  });
+}
+

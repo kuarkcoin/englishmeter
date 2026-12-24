@@ -116,6 +116,13 @@ export function getHomeTestSummary(): HomeTestSummary {
     { title: 'YDS Phrasal Verbs', href: '/tests/yds-phrasal-verbs', category: 'yds' },
     { title: 'YDS Grammar Practice', href: '/tests/yds-grammar', category: 'yds' },
     { title: 'YDS Reading Comprehension', href: '/tests/yds-reading', category: 'yds' },
+    { title: 'Adaptive English Level Test (20–45Q)', href: '/english-level-test/adaptive', category: 'placement' },
+    { title: 'Online English Placement Test (25Q / 50Q / 100Q)', href: '/english-level-test/placement', category: 'placement' },
+    { title: 'English Grammar Level Test (60Q)', href: '/english-level-test/grammar', category: 'grammar' },
+    { title: 'English Vocabulary Level Test (60Q)', href: '/english-level-test/vocabulary', category: 'vocabulary' },
+    { title: 'English Reading Level Test (40Q)', href: '/english-level-test/reading', category: 'reading' },
+    { title: 'English Listening Level Test (40Q)', href: '/english-level-test/listening', category: 'listening' },
+    { title: 'English Level Test with Free PDF Report', href: '/english-level-test/pdf-report', category: 'placement' },
   ];
   return {
     searchTests: [...new Map(searchTests.map((test) => [test.href, test])).values()],

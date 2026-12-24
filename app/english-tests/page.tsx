@@ -15,7 +15,7 @@ export function generateMetadata() {
 
 export default function EnglishTestsPage() {
   const entries = [
-    { name: 'English level test', path: '/english-level-test', description: 'Start with 30 grammar and vocabulary questions for an A1–C2 practice level estimate.', detail: '30 questions · 20 minutes' },
+    { name: 'English Level Assessment Center', path: '/english-level-test', description: 'Adaptive (20–45Q), Quick (25Q), Standard (50Q), Comprehensive (100Q), and Skill tests (Grammar, Vocabulary, Reading, Listening) with free CEFR results, PDF report, and study plans.', detail: '8 assessment formats · A1–C2 · Free PDF Report' },
     { name: 'Grammar tests by topic', path: '/grammar', description: 'Choose a specific grammar point, from present simple and articles to advanced sentence structures.', detail: 'A1–C1 topic practice · Answer explanations' },
     { name: 'Vocabulary practice', path: '/vocabulary-tests', description: 'Choose vocabulary in context, word formation or word-meaning practice with a translation language.', detail: 'Everyday, academic and exam vocabulary' },
     { name: 'IELTS grammar preparation', path: '/ielts-grammar-tests', description: 'Practise grammar accuracy in ten focused sets. This is independent preparation, not an IELTS band assessment.', detail: '10 tests · 15 questions each' },
