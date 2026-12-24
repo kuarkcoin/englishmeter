@@ -284,6 +284,9 @@ function HomeContent({ summary }: { summary: HomeTestSummary }) {
             <details className="relative sm:hidden">
               <summary className="cursor-pointer rounded-xl px-3 py-3 text-sm font-bold focus-visible:ring-2 focus-visible:ring-blue-500">Tests</summary>
               <nav aria-label="Mobile test menu" className="absolute left-0 top-full z-40 mt-2 w-60 rounded-2xl border border-[rgb(var(--border))] bg-[rgb(var(--card))] p-2 shadow-xl">
+                <Link href="/games/english-quest" className="block rounded-xl px-3 py-3 text-sm font-black text-emerald-700 bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/60 dark:text-emerald-300 mb-1">
+                  English Quest (2D RPG) · NEW
+                </Link>
                 {PRIMARY_TEST_CATEGORIES.map((category) => (
                   <Link key={category.href} href={category.href} prefetch={false} data-analytics-category={category.category} data-analytics-placement="mobile-menu"
                     className="block rounded-xl px-3 py-3 text-sm font-semibold hover:bg-blue-50 dark:hover:bg-slate-800">{category.title}</Link>
@@ -291,6 +294,13 @@ function HomeContent({ summary }: { summary: HomeTestSummary }) {
                 <Link href="/english-tests" className="block rounded-xl px-3 py-3 text-sm font-semibold">All English tests</Link>
               </nav>
             </details>
+            <Link
+              href="/games/english-quest"
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-emerald-600 px-3.5 py-2 text-xs sm:text-sm font-black text-white shadow-md shadow-emerald-600/20 hover:bg-emerald-500 transition"
+            >
+              <span>English Quest RPG</span>
+              <span className="rounded-full bg-amber-300 px-1.5 py-0.5 text-[9px] font-black uppercase text-slate-950">NEW</span>
+            </Link>
             <Link href="/android-app" prefetch={false} className="hidden min-h-11 items-center px-2 text-sm font-bold text-blue-700 hover:underline dark:text-blue-300 lg:inline-flex">Android App</Link>
             <a href="#level-tests" className="hidden sm:inline-flex px-2 py-2 text-sm font-bold text-blue-700 dark:text-blue-300 hover:underline">Levels</a>
             <DarkToggle />
@@ -333,12 +343,19 @@ function HomeContent({ summary }: { summary: HomeTestSummary }) {
               Online English grammar tests, CEFR level quizzes (A1–C2) and quick placement exams with instant results and detailed review.
             </p>
 
-            <div className="flex flex-col sm:flex-row gap-3">
+            <div className="flex flex-col sm:flex-row flex-wrap gap-3">
               <Link
                 href="/english-level-test"
                 className="diamond-btn px-6 py-3 text-sm sm:text-base"
               >
                 Check your English level
+              </Link>
+
+              <Link
+                href="/games/english-quest"
+                className="inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 px-6 py-3 font-black text-white text-sm sm:text-base shadow-lg shadow-emerald-600/25 transition"
+              >
+                Play English Quest (2D RPG)
               </Link>
 
               <Link
@@ -384,7 +401,53 @@ function HomeContent({ summary }: { summary: HomeTestSummary }) {
             </div>
           </div>
         </div>
-        <div className="mt-8 sm:mt-10">
+
+        {/* FEATURED ENGLISH QUEST 2D RPG BANNER (TOP OF HOMEPAGE) */}
+        <div className="mt-8">
+          <Link
+            href="/games/english-quest"
+            className="group relative overflow-hidden bg-gradient-to-br from-emerald-950 via-teal-950 to-slate-950 rounded-3xl p-6 sm:p-8 border-2 border-emerald-500/50 shadow-2xl hover:shadow-emerald-500/30 transition-all duration-300 transform hover:-translate-y-0.5 text-left flex flex-col md:flex-row md:items-center justify-between gap-6"
+          >
+            <div className="absolute -top-12 -right-12 w-64 h-64 bg-emerald-500 rounded-full opacity-15 blur-3xl pointer-events-none" />
+            <div className="absolute -bottom-16 left-1/3 w-56 h-56 bg-amber-400 rounded-full opacity-10 blur-3xl pointer-events-none" />
+
+            <div className="relative z-10 max-w-2xl">
+              <div className="inline-flex items-center gap-2 px-3 py-1 bg-amber-400/15 rounded-full text-amber-300 text-xs font-black uppercase tracking-wider mb-2.5 border border-amber-400/30">
+                NEW · 2D RPG GAME · WORLD 1: GREEN FOREST (A1)
+              </div>
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-black text-white mb-2 tracking-tight">
+                English Quest: The Language Adventure
+              </h2>
+              <p className="text-emerald-100/85 text-sm sm:text-base leading-relaxed">
+                Choose <strong className="text-emerald-300">Warrior, Mage, Archer, or Knight</strong>, explore Green Forest,
+                open treasure chests, and battle monsters using 460+ A1 English grammar and vocabulary questions.
+              </p>
+              <div className="mt-3.5 flex flex-wrap gap-2 text-[11px] font-bold text-emerald-200/90">
+                <span className="rounded-full bg-emerald-500/15 border border-emerald-400/25 px-3 py-1">4 Hero Classes</span>
+                <span className="rounded-full bg-emerald-500/15 border border-emerald-400/25 px-3 py-1">460+ A1 Questions</span>
+                <span className="rounded-full bg-emerald-500/15 border border-emerald-400/25 px-3 py-1">Forest Orc Mini Boss</span>
+                <span className="rounded-full bg-emerald-500/15 border border-emerald-400/25 px-3 py-1">Free · Desktop &amp; Mobile</span>
+              </div>
+            </div>
+
+            <div className="relative z-10 flex items-center gap-4 shrink-0">
+              <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br from-emerald-400 to-teal-500 flex items-center justify-center text-slate-950 shadow-xl shadow-emerald-500/30 group-hover:scale-110 transition-transform">
+                <svg viewBox="0 0 24 24" className="w-8 h-8 sm:w-9 sm:h-9" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M14.5 17.5L3 6V3h3l11.5 11.5" />
+                  <path d="M13 19l6-6" />
+                  <path d="M16 16l4 4" />
+                  <path d="M19 21l2-2" />
+                </svg>
+              </div>
+              <div>
+                <div className="text-amber-300 font-black uppercase tracking-widest text-xs">Play Free Now</div>
+                <div className="text-white font-black text-lg">Start Quest →</div>
+              </div>
+            </div>
+          </Link>
+        </div>
+
+        <div className="mt-6 sm:mt-8">
           <GooglePlayPromo variant="Homepage" language="en" />
         </div>
       </section>
